@@ -1,0 +1,26 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Gesture Control</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:sans-serif;text-align:center;padding-bottom:10px}
+video,canvas{width:340px;border-radius:10px;transform:scaleX(-1)}
+canvas{position:absolute;left:10px;top:0}
+#s{font-size:18px;margin:8px}
+.box{position:relative;height:262px}
+.set{font-size:13px;color:#ccc;margin:6px 14px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.set input[type=range]{flex:1}
+.guide{font-size:12px;color:#aaa;line-height:1.9;margin:8px 10px;text-align:right}
+</style></head><body>
+<div id="s">Loading...</div>
+<div class="box"><video id="v" playsinline muted></video><canvas id="c" width="340" height="255"></canvas></div>
+<label class="set"><span>التحكم شغّال</span><input type="checkbox" id="en" checked></label>
+<label class="set"><span>وقت التثبيت <b id="hv"></b>ms</span><input type="range" id="hold" min="300" max="1500" step="100"></label>
+<label class="set"><span>خطوة الصوت <b id="sv"></b>%</span><input type="range" id="step" min="2" max="15" step="1"></label>
+<div class="guide">
+✋ كف مفتوح = تشغيل/إيقاف &nbsp;·&nbsp; ✌️ = الفيديو اللي بعده<br>
+👍 / 👎 = صوت أعلى / أوطى &nbsp;·&nbsp; ✊ قبضة = كتم/إلغاء كتم<br>
+☝️ صباع للـ يمين/شمال (من ناحيتك) = تقديم/تأخير 10 ثواني<br>
+🤟 تلات صوابع = وضع المسرح &nbsp;·&nbsp; 🤙 = ترجمة (Captions)<br>
+سيب النافذة دي ظاهرة (مش minimize)
+</div>
+<script src="mp/hands.js"></script>
+<script src="control.js"></script>
+</body></html>
